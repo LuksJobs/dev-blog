@@ -77,6 +77,15 @@ A pergunta honesta, então, não é "a IA consegue corrigir vulnerabilidades?". 
 Vamos imaginar uma API em Flask com uma SQL injection bem clássica:
 
 ```python
+import sqlite3
+
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+db = sqlite3.connect("app.db", check_same_thread=False)
+db.row_factory = sqlite3.Row
+
+
 @app.get("/users")
 def list_users():
     name = request.args.get("name", "")
@@ -85,14 +94,34 @@ def list_users():
     return jsonify([dict(r) for r in rows])
 ```
 
-O Semgrep pega isso sem esforço:
+O Semgrep pega isso sem esforço. Esta é a saída real do `semgrep scan --config p/python app.py` (Semgrep 1.187.0), com as mensagens encurtadas:
 
 ```text
-app.py
-  python.flask.security.injection.tainted-sql-string.tainted-sql-string
-    Detected user input used to manually construct a SQL string (CWE-89).
-     12┆ query = f"SELECT id, name FROM users WHERE name = '{name}'"
+┌─────────────────┐
+│ 2 Code Findings │
+└─────────────────┘
+
+    app.py
+    ❯❱ python.django.security.injection.sql.sql-injection-using-db-cursor-execute.sql-injection-db-cursor-execute
+          ❰❰ Blocking ❱❱
+          User-controlled data from a request is passed to 'execute()'. This could lead to a SQL injection and
+          therefore protected information could be leaked. [...]
+          Details: https://sg.run/qx7y
+
+           12┆ name = request.args.get("name", "")
+           13┆ query = f"SELECT id, name FROM users WHERE name = '{name}'"
+           14┆ rows = db.execute(query).fetchall()
+
+   ❯❯❱ python.flask.security.injection.tainted-sql-string.tainted-sql-string
+          ❰❰ Blocking ❱❱
+          Detected user input used to manually construct a SQL string. This is usually bad practice because
+          manual construction could accidentally result in a SQL injection. [...]
+          Details: https://sg.run/JxZj
+
+           13┆ query = f"SELECT id, name FROM users WHERE name = '{name}'"
 ```
+
+Duas regras disparam: uma acompanha o dado do `request` até o `execute()`, a outra pega a string SQL montada com input do usuário.
 
 Agora veja três "correções" que um agente poderia propor.
 
@@ -103,16 +132,31 @@ name = request.args.get("name", "").replace("'", "")
 query = f"SELECT id, name FROM users WHERE name = '{name}'"
 ```
 
-Os testes funcionais passam. Dependendo da regra, o scanner continua reclamando, mas existem variações dessa ideia (blocklist de palavras, escape feito na mão, a string montada em uma função auxiliar) que fazem o alerta sumir sem resolver o problema de fundo. É o patch plausível clássico.
+Os testes funcionais passam. Rodando o Semgrep de novo, o resultado já é curioso: o `tainted-sql-string` continua lá, mas o `sql-injection-db-cursor-execute` **some**. Para essa regra, o `.replace()` conta como sanitização. Ainda sobra um alerta, mas existem variações dessa ideia (blocklist de palavras, escape feito na mão) que podem derrubar o resto sem resolver o problema de fundo. É o patch plausível clássico.
 
 **Correção 2: mover a montagem da query para outro lugar.**
 
 ```python
 def build_query(name):
     return "SELECT id, name FROM users WHERE name = '" + name + "'"
+
+
+@app.get("/users")
+def list_users():
+    name = request.args.get("name", "")
+    rows = db.execute(build_query(name)).fetchall()
+    return jsonify([dict(r) for r in rows])
 ```
 
-Se a regra do scanner não acompanha o fluxo entre funções, o alerta desaparece. A vulnerabilidade continua lá, só ficou escondida.
+Aqui não precisa de hipótese, é o que acontece de fato:
+
+```text
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 151
+```
+
+O Semgrep Community Edition faz a análise de taint dentro de cada função (acompanhar o dado entre funções é recurso da versão Pro), então os dois alertas desaparecem. A vulnerabilidade continua lá, só ficou escondida.
 
 **Correção 3: consulta parametrizada.**
 
@@ -123,7 +167,7 @@ rows = db.execute(
 ).fetchall()
 ```
 
-Essa é a correção certa para CWE-89. Mas, olhando só para "testes verdes + alerta fechado", **as três parecem iguais**. É exatamente esse o problema.
+Essa é a correção certa para CWE-89, e o Semgrep também retorna `Findings: 0`. Ou seja: olhando só para "testes verdes + alerta fechado", **a correção 2 e a correção 3 são indistinguíveis**, e a correção 1 está a uma variação de também ser. É exatamente esse o problema.
 
 ## Validação em camadas: como eu acho que deveria ser
 
