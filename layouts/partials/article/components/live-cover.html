@@ -1,0 +1,40 @@
+{{- /*
+    Capa viva: entrega ao script (assets/ts/liveCover.ts) o material do próprio post
+    (linhas de código, seções, tags) para a cena ser montada no navegador.
+    A <img> continua no DOM como reserva para quem está sem JS.
+*/ -}}
+{{- $raw := replace .RawContent "\r" "" -}}
+
+{{- /* Linhas de código dos blocos cercados por ``` */ -}}
+{{- $code := slice -}}
+{{- range findRE "(?s)```[^\n]*\n.*?\n[ \t]*```" $raw 16 -}}
+    {{- $lang := "" -}}
+    {{- with findRESubmatch "^```\\s*([A-Za-z0-9_+-]*)" . 1 -}}{{- $lang = lower (index (index . 0) 1) -}}{{- end -}}
+    {{- $body := replaceRE "^```[^\n]*\n" "" . -}}
+    {{- $body = replaceRE "\n[ \t]*```$" "" $body -}}
+    {{- range split $body "\n" -}}
+        {{- $line := replace . "\t" "  " -}}
+        {{- if and (gt (len (trim $line " ")) 1) (lt (len $code) 48) -}}
+            {{- $code = $code | append (dict "t" (strings.TrimRight " " (substr $line 0 84)) "l" $lang) -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* Seções (## e ###), sem marcação markdown */ -}}
+{{- $headings := slice -}}
+{{- range first 10 (findRE "(?m)^#{2,3} .+$" $raw) -}}
+    {{- $h := replaceRE "^#+\\s+" "" . -}}
+    {{- $h = replaceRE "[*_`]|\\{#.*\\}" "" $h -}}
+    {{- $headings = $headings | append (strings.TrimSpace $h) -}}
+{{- end -}}
+
+{{- $data := dict
+    "key" (path.Base (strings.TrimSuffix "/" .File.Dir))
+    "title" .Title
+    "tags" (default slice .Params.tags)
+    "categories" (default slice .Params.categories)
+    "code" $code
+    "headings" $headings
+    "scene" (default "" .Params.coverScene)
+-}}
+<canvas class="live-cover" aria-hidden="true" data-cover="{{ $data | jsonify }}"></canvas>

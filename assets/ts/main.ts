@@ -16,6 +16,7 @@ import setupShare from 'ts/share';
 import setupReadingProgress from 'ts/readingProgress';
 import setupXFeed from 'ts/xFeed';
 import setupSidebarCollapse from 'ts/sidebarCollapse';
+import setupLiveCovers from 'ts/liveCover/index';
 
 let Stack = {
     init: () => {
@@ -29,6 +30,9 @@ let Stack = {
 
         // X posts carousel (right sidebar)
         setupXFeed();
+
+        // Capas vivas geradas a partir do conteúdo de cada post
+        setupLiveCovers();
 
         const articleContent = document.querySelector('.article-content') as HTMLElement;
         if (articleContent) {

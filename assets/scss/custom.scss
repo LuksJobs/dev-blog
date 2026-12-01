@@ -2226,3 +2226,38 @@ body {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   Capas vivas (assets/ts/liveCover.ts)
+   O canvas cobre a <img>, que fica por baixo como reserva para quem está sem JS.
+   ========================================================================== */
+.article-image > a {
+  display: block;
+  position: relative;
+}
+
+// Capa dos cards da listagem: altura fixa em todos os breakpoints
+// (display:block tira a folga de linha que a <img> inline deixava embaixo)
+.article-list article .article-image img {
+  display: block;
+  height: 153px;
+}
+
+canvas.live-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+
+  &.is-ready {
+    opacity: 1;
+  }
+}
+
+.article-list article:hover canvas.live-cover,
+.article-list article:focus-within canvas.live-cover {
+  filter: saturate(1.15);
+}

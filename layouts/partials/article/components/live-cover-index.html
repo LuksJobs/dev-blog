@@ -1,0 +1,20 @@
+{{- /*
+    Índice das capas vivas: todos os posts do idioma padrão, do mais antigo ao mais novo.
+    O script usa a ordem para distribuir as cenas entre posts do mesmo tema sem repetir
+    a do post anterior (e para traduções herdarem a cena do original, pela pasta).
+*/ -}}
+{{- $sites := hugo.Sites -}}
+{{- $pages := where (index $sites 0).RegularPages "Section" "post" -}}
+{{- $out := slice -}}
+{{- range $p := $pages.ByDate -}}
+    {{- with .File -}}
+        {{- $out = $out | append (dict
+            "key" (path.Base (strings.TrimSuffix "/" .Dir))
+            "title" $p.Title
+            "tags" (default slice $p.Params.tags)
+            "categories" (default slice $p.Params.categories)
+            "scene" (default "" $p.Params.coverScene)
+        ) -}}
+    {{- end -}}
+{{- end -}}
+<script type="application/json" id="live-cover-index">{{ $out | jsonify | safeJS }}</script>

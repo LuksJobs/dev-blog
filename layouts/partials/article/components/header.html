@@ -27,6 +27,7 @@
                 {{ else }}
                     <img src="{{ $image.permalink }}" loading="lazy" alt="Featured image of post {{ .Title }}" />
                 {{ end }}
+                {{- if .File }}{{ partial "article/components/live-cover" . }}{{ end }}
             </a>
         </div>
     {{ end }}
