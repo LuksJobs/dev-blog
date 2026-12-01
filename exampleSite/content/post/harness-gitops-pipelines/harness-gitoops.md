@@ -3,7 +3,7 @@ author = "Lucas Oliveira"
 title = "Harness GitOps: Automatizando Deploys Kubernetes com Pull Request Pipeline"
 date = "2027-11-16"
 description = "Aprenda a criar uma pipeline GitOps completa no Harness para automatizar deploys em Kubernetes com aprovações, notificações e sincronização automática usando Pull Requests"
-image = "https://i.imgur.com/bwPctrO.jpeg"
+image = "/covers/harness-gitops-pipelines.jpg"
 tags = [
     "harness", "gitops", "kubernetes", "devsecops", "ci-cd"
 ]

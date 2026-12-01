@@ -1,0 +1,16 @@
+{
+  "name": "blog-covers",
+  "private": true,
+  "type": "module",
+  "description": "Gera capas procedurais para os posts a partir das tags e categorias",
+  "scripts": {
+    "covers": "node generate.mjs",
+    "covers:apply": "node generate.mjs --apply",
+    "covers:explain": "node generate.mjs --explain"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6",
+    "smol-toml": "^1.9.1",
+    "yaml": "^2.9.1"
+  }
+}

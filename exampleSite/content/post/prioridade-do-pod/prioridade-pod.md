@@ -3,7 +3,7 @@ author = "Lucas Oliveira"
 title = "Configurando a Prioridade de Execução de um POD"
 date = "2023-07-28"
 description = "No Kubernetes, os pods podem ter diferentes tipos de prioridade para determinar sua ordem de execução."
-image = "https://i.imgur.com/X9OwRBv.png"
+image = "/covers/prioridade-do-pod.jpg"
 tags = [
     "kubernetes",
     "devops",

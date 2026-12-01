@@ -1,4 +1,5 @@
 +++
+image = "/covers/runtime-v1alpha.jpg"
 author = "Lucas Oliveira"
 title = "Resolvendo o problema: “runtime.v1alpha2.RuntimeService” na inicialização do Kubernetes"
 date = "2021-09-04"

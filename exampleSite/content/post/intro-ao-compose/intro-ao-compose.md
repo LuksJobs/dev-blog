@@ -3,7 +3,7 @@ author = "Lucas Oliveira"
 title = "Introdução e Instalação do Docker Compose"
 date = "2019-10-12"
 description = "Nesse rápido tutorial, mostrarei o conceito de como instalar e usar o Docker-Compose."
-image = "https://i.imgur.com/WMMXkQn.png"
+image = "/covers/intro-ao-compose.jpg"
 tags = [
     "docker", "devops","docker-compose"
 ]

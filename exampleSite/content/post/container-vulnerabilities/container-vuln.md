@@ -3,7 +3,7 @@ author = "Lucas Oliveira"
 title = "Introdução ao Scan de Vulnerabilidades em Containers Docker utilizando o SAST"
 date = "2025-06-22"
 description = "Nesse post irei mostrar como usar testes estáticos para analisar imagens de containers antes da execução, identificando vulnerabilidades em código e configuração — como bibliotecas desatualizadas, permissões perigosas ou segredos embutidos — e integrando essa análise no fluxo de desenvolvimento para garantir que apenas imagens seguras cheguem em produção"
-image = "https://i.imgur.com/bwPctrO.jpeg"
+image = "/covers/container-vulnerabilities.jpg"
 tags = [
     "docker", "sast", "vulnerabilidades", "devops",
 ]

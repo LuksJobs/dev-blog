@@ -3,7 +3,7 @@ author = "Lucas Oliveira"
 title = "1º Meetup Cloud Native RN"
 date = "2024-05-28"
 description = "Primeiro evento presencial da comunidade que visa promover a disseminação de tecnologias nativas da nuvem e projetos da CNCF na cidade do Sol e no RN."
-image = "https://i.imgur.com/NmxQauj.jpeg"
+image = "/covers/cloud-native-rn.jpg"
 tags = [
     "cloudnative", "devops",
 ]

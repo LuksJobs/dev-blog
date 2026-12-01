@@ -11,7 +11,7 @@ tags = [
 categories = [
     "security",
 ]
-image = "https://i.imgur.com/D5zEiSi.png"
+image = "/covers/sast-scan-semgrep.jpg"
 +++
 
 ## Visão Geral

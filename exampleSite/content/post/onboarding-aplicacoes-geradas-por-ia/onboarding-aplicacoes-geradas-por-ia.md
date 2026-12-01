@@ -18,7 +18,7 @@ categories:
   - seguranca
 slug: "onboarding-aplicacoes-geradas-por-ia-devsecops"
 author: "Lucas Oliveira"
-image: "https://i.imgur.com/bhslPRc.jpeg"
+image: "/covers/onboarding-aplicacoes-geradas-por-ia.jpg"
 toc: true
 ---
 

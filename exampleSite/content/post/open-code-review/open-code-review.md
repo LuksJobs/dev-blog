@@ -18,7 +18,7 @@ categories:
   - seguranca
 slug: "a-alibaba-acaba-de-abrir-codigo-fonte"
 author: "Lucas Oliveira"
-image: "https://i.imgur.com/S5s938Y.jpeg"
+image: "/covers/open-code-review.jpg"
 toc: true
 ---
 

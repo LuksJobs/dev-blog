@@ -3,7 +3,7 @@ author = "Lucas Oliveira"
 title = "Otimizando sua Pipeline: Entenda a diferença entre Artifacts e Cache no GitLab"
 date = "2024-12-01"
 description = "Aprenda a usar artifacts e cache de maneira eficiente para acelerar suas etapas de CI/CD."
-image = "https://i.imgur.com/ki34PvF.png"
+image = "/covers/gitlab_artifactsvscache.jpg"
 categories = [
     "ci/cd"
 ]

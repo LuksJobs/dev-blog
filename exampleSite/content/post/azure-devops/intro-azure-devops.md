@@ -2,7 +2,7 @@
 author = "Lucas Oliveira"
 title = "Introdução ao Azure Devops: Template para pipeline Docker"
 date = "2023-04-02"
-image = "https://media.architecturaldigest.com/photos/6312123d2e2056d449048be5/16:9/w_1280,c_limit/MAF_20220830__KSC_Artemis1_epb_005_medium.jpeg"
+image = "/covers/azure-devops.jpg"
 description = "As pipelines do Azure DevOps são uma ferramenta poderosa para automatizar e gerenciar o fluxo de trabalho de desenvolvimento de software."
 categories = [
     "azure-devops",

@@ -3,7 +3,7 @@ author = "Lucas Oliveira"
 title = "Explorando o Docker Scout: Analisando e Reforçando a Segurança de Imagens Docker"
 date = "2024-01-06"
 description = "Nesse post iremos escanear uma aplicação em Node JS utilizando o Docker Scout pela linha de comando (CLI)"
-image = "https://cdn.dribbble.com/users/1079313/screenshots/2860638/media/5508a9eefd0e31f5db923f4a58b02df0.png"
+image = "/covers/docker-scout.jpg"
 tags = [
     "docker", "devops", "docker-scout",
 ]

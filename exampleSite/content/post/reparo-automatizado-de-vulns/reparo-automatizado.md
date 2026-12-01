@@ -1,4 +1,5 @@
 ---
+image: "/covers/reparo-automatizado-de-vulns.jpg"
 title: "Agentes de IA corrigindo vulnerabilidades: dá para confiar no patch?"
 description: "A detecção de vulnerabilidades ficou automática, mas a correção não acompanhou. Agentes baseados em LLM prometem fechar essa lacuna. O problema é saber quando o patch que eles geram resolve de verdade, e como validar isso dentro do pipeline DevSecOps."
 date: 2026-12-01

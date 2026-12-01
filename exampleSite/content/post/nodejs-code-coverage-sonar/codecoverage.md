@@ -3,7 +3,7 @@ author = "Lucas Oliveira"
 title = "Como Integrar SonarQube em Projetos Node.js: Análise de Código e Cobertura de Testes" 
 date = "2024-09-14"
 description = "No mundo do desenvolvimento de software, garantir a qualidade do código é fundamental."
-image = "https://buddy.works/guides/covers/sonarqube/sonarqube-share.png"
+image = "/covers/nodejs-code-coverage-sonar.jpg"
 categories = [
     "nodejs",
     "sonarqube",

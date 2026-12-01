@@ -11,7 +11,7 @@ tags = [
 categories = [
     "docker",
 ]
-image = "https://i.imgur.com/soZxPoQ.png"
+image = "/covers/secrets-with-vault.jpg"
 +++
 
 ## Visão Geral 

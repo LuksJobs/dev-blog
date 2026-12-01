@@ -1,4 +1,5 @@
 +++
+image = "/covers/kubernetes-hpa.jpg"
 author = "Lucas Oliveira"
 title = "HPA com base na utilização de CPU e Memória"
 date = "2020-03-16"

@@ -1,4 +1,5 @@
 +++
+image = "/covers/kubernetes-evicted.jpg"
 author = "Lucas Oliveira"
 title = "Resolvendo o problema do pod em estado de “evicted” no Kubernetes"
 date = "2022-09-21"

@@ -2,7 +2,7 @@
 author = "Lucas Oliveira"
 title = "Rode seu aplicativo Node.js em container usando o Docker"
 date = "2022-06-12"
-image = "https://i.imgur.com/xOP6tgn.png"
+image = "/covers/nodejs-docker.jpg"
 description = "Iremos dockerizar uma aplicação em NodeJS utilizando o Docker Compose"
 tags = [
     "docker", "devops",
