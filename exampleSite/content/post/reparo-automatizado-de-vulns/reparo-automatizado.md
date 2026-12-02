@@ -58,6 +58,25 @@ Em segurança, esse problema fica bem mais grave. Um patch que passa nos testes 
 
 Ou seja: o pipeline que deveria proteger passa a carimbar a vulnerabilidade como resolvida.
 
+## O que já corrige vulnerabilidade sem LLM
+
+Antes de falar de agentes, vale olhar o que já existe e não depende de modelo de linguagem. Boa parte das correções que chegam em produção hoje vem dessas ferramentas, e elas ajudam a entender onde a IA realmente acrescenta alguma coisa.
+
+| Abordagem | Exemplos | O que corrige | Como o patch é validado | Onde para |
+|---|---|---|---|---|
+| **Atualização de dependência** | [Dependabot](https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/about-dependabot-security-updates), [Renovate](https://docs.renovatebot.com/configuration-options/#vulnerabilityalerts), `npm audit fix`, [OpenRewrite](https://docs.openrewrite.org/recipes/java/dependencies/dependencyvulnerabilitycheck) | CVE em biblioteca de terceiros: sobe para a primeira versão corrigida | Base de advisories + CI do projeto | Só corrige o que já tem versão corrigida, e um salto de versão maior pode quebrar a aplicação |
+| **Patch de imagem** | [Copacetic](https://project-copacetic.github.io/copacetic/website) | Pacotes do sistema operacional dentro da imagem, sem rebuild completo | Relatório do Trivy/Grype antes e depois | Não mexe nas dependências da aplicação nem no código |
+| **Reescrita por regra** | [Semgrep autofix](https://semgrep.dev/docs/writing-rules/autofix), [receitas de segurança do OpenRewrite](https://docs.openrewrite.org/recipes/java/security), [Coccinelle](https://coccinelle.gitlabpages.inria.fr/website/), Error Prone | Padrões locais e bem conhecidos: parser XML com XXE, Zip Slip, `Random` no lugar de `SecureRandom` | A correção foi escrita e revisada uma vez, por quem escreveu a regra | Fluxos que atravessam funções e arquivos, e qualquer coisa que exija entender a intenção do código |
+| **Padrões aprendidos do histórico** | [Getafix](https://arxiv.org/abs/1902.06111) (Meta) | Classes recorrentes de alerta de análise estática, imitando correções humanas anteriores | Roda o analisador de novo no código corrigido | Só reproduz tipos de correção que já viu. No artigo, o top-5 de sugestões trouxe uma correção para 526 de 1.268 bugs |
+| **APR clássica** | GenProg, [VulnFix](https://yuntongzhang.github.io/assets/pdf/vulnfix.pdf) | Defeitos com um teste ou crash que os reproduz; o VulnFix ataca overflow e *null dereference* em C/C++ | Suíte de testes (GenProg) ou invariantes inferidas com fuzzing do estado do programa (VulnFix) | Sobreajuste aos testes, o patch plausível da seção anterior. São protótipos de pesquisa |
+| **Patch virtual** | WAF com [OWASP CRS](https://coreruleset.org/) | Bloqueia o padrão do exploit na borda | Teste do exploit contra a borda | Não corrige nada: compra tempo até o patch de verdade |
+
+O padrão que aparece na tabela é que as ferramentas determinísticas são **confiáveis justamente porque são estreitas**. Subir uma versão de biblioteca ou trocar `Random` por `SecureRandom` é uma transformação conhecida, que alguém validou uma vez e que se aplica igual em mil repositórios. O risco de patch plausível ali é baixo. O que costuma dar errado é a compatibilidade, não a segurança.
+
+O problema é o que fica de fora. A SQL injection do exemplo mais abaixo depende de seguir o dado do `request` até o `execute()`, e a correção certa (parametrizar a consulta) muda a assinatura da chamada. Uma regra de autofix até consegue cobrir o caso mais simples, mas qualquer variação, como a query montada em outra função, já escapa. É exatamente nessa faixa, das falhas que dependem de contexto, que os agentes com LLM prometem ajudar.
+
+Um detalhe: várias dessas plataformas já oferecem correção com LLM em paralelo, como o Copilot Autofix do GitHub e o AI CodeFix da Sonar. Elas ficaram fora da tabela de propósito, porque entram na mesma discussão dos agentes.
+
 ## O que os agentes de IA mudam
 
 Nos últimos dois anos apareceram os **agentes de engenharia de software**: sistemas em que um LLM usa ferramentas para navegar no repositório, editar arquivos, compilar e rodar testes em um loop, como o [SWE-agent](https://arxiv.org/abs/2405.15793) e o [OpenHands](https://arxiv.org/abs/2407.16741). Diferente de um autocomplete, o agente consegue investigar o problema, tentar uma correção, ver o que quebrou e tentar de novo.
@@ -277,10 +296,12 @@ Se der certo, o ganho é grande: menos dívida de segurança, menos tempo de exp
 
 - AL-MAAMARI, A. *Why LLMs fail: a failure analysis and partial success measurement for automated security patch generation*. arXiv:2603.10072, 2026. <https://arxiv.org/abs/2603.10072>
 - ANTHROPIC. *Model Context Protocol specification*. 2024. <https://modelcontextprotocol.io>
+- BADER, J. et al. *Getafix: learning to fix bugs automatically*. OOPSLA, 2019. <https://arxiv.org/abs/1902.06111>
 - DARPA. *AI Cyber Challenge (AIxCC) results*. 2025. <https://darpa.mil/news/2025/aixcc-results>
 - GAMBLIN, J. *2024 CVE data review*. 2025. <https://jerrygamblin.com/2025/01/05/2024-cve-data-review/>
 - GAMBLIN, J. *2025 CVE data review*. 2026. <https://jerrygamblin.com/2026/01/01/2025-cve-data-review/>
 - JIA, Y.; HARMAN, M. *An analysis and survey of the development of mutation testing*. IEEE TSE, v. 37, n. 5, 2011. <https://discovery.ucl.ac.uk/id/eprint/10056704/>
+- LE GOUES, C. et al. *GenProg: a generic method for automatic software repair*. IEEE TSE, v. 38, n. 1, 2012. <https://doi.org/10.1109/TSE.2011.104>
 - MONPERRUS, M. *Automatic software repair: a bibliography*. ACM Computing Surveys, v. 51, n. 1, 2018. <https://arxiv.org/abs/1807.00515>
 - QI, Z. et al. *An analysis of patch plausibility and correctness for generate-and-validate patch generation systems*. ISSTA, 2015. <https://dspace.mit.edu/handle/1721.1/101586>
 - VERACODE. *State of Software Security 2025*. <https://www.veracode.com/wp-content/uploads/2025/02/State-of-Software-Security-2025.pdf>
@@ -288,3 +309,4 @@ Se der certo, o ganho é grande: menos dívida de segurança, menos tempo de exp
 - WANG, X. et al. *OpenHands: an open platform for AI software developers as generalist agents*. ICLR, 2025. <https://arxiv.org/abs/2407.16741>
 - WEI, Z. et al. *PatchEval: a new benchmark for evaluating LLMs on patching real-world vulnerabilities*. arXiv:2511.11019, 2025. <https://arxiv.org/abs/2511.11019>
 - YANG, J. et al. *SWE-agent: agent-computer interfaces enable automated software engineering*. NeurIPS, 2024. <https://arxiv.org/abs/2405.15793>
+- ZHANG, Y. et al. *Program vulnerability repair via inductive inference*. ISSTA, 2022. <https://doi.org/10.1145/3533767.3534387>
