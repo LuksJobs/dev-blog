@@ -27,7 +27,7 @@ O pipeline aponta a vulnerabilidade em segundos. A correção leva meses. Agente
 
 ## Detectar ficou fácil. Corrigir, não
 
-O volume de vulnerabilidades não para de crescer. Em 2024 foram publicadas **40.009 CVEs**, um aumento de 38,8% em relação a 2023, segundo o [levantamento do Jerry Gamblin](https://jerrygamblin.com/2025/01/05/2024-cve-data-review/).
+O volume de vulnerabilidades não para de crescer. Em 2024 foram publicadas **40.009 CVEs**, um aumento de 38,8% em relação a 2023, segundo o [levantamento do Jerry Gamblin](https://jerrygamblin.com/2025/01/05/2024-cve-data-review/). Em 2025 o recorde caiu de novo: foram **48.185 CVEs**, alta de 20,6%, de acordo com a [revisão de 2025](https://jerrygamblin.com/2026/01/01/2025-cve-data-review/) do mesmo autor. Quase 40% delas (18.987) receberam severidade crítica ou alta.
 
 A resposta da cultura DevSecOps foi colocar segurança dentro do pipeline: SAST para o código, SCA para as dependências, DAST para a aplicação rodando. Já escrevi aqui sobre [SAST com Semgrep no GitLab]({{< relref "post/sast-scan-semgrep/semgrep-sast-gitlab.md" >}}) e sobre [vulnerabilidades em containers]({{< relref "post/container-vulnerabilities/container-vuln.md" >}}). Hoje, qualquer time com um pouco de maturidade tem um scanner rodando a cada merge request.
 
@@ -279,6 +279,7 @@ Se der certo, o ganho é grande: menos dívida de segurança, menos tempo de exp
 - ANTHROPIC. *Model Context Protocol specification*. 2024. <https://modelcontextprotocol.io>
 - DARPA. *AI Cyber Challenge (AIxCC) results*. 2025. <https://darpa.mil/news/2025/aixcc-results>
 - GAMBLIN, J. *2024 CVE data review*. 2025. <https://jerrygamblin.com/2025/01/05/2024-cve-data-review/>
+- GAMBLIN, J. *2025 CVE data review*. 2026. <https://jerrygamblin.com/2026/01/01/2025-cve-data-review/>
 - JIA, Y.; HARMAN, M. *An analysis and survey of the development of mutation testing*. IEEE TSE, v. 37, n. 5, 2011. <https://discovery.ucl.ac.uk/id/eprint/10056704/>
 - MONPERRUS, M. *Automatic software repair: a bibliography*. ACM Computing Surveys, v. 51, n. 1, 2018. <https://arxiv.org/abs/1807.00515>
 - QI, Z. et al. *An analysis of patch plausibility and correctness for generate-and-validate patch generation systems*. ISSTA, 2015. <https://dspace.mit.edu/handle/1721.1/101586>
